@@ -519,5 +519,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 <p align="center">
-  Made with ❤️ for web security
+  Made with ❤️ by Yasser Tioursi for web security
 </p>
