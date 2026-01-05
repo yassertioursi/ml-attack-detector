@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  pgsql:
+    image: postgres:16
+    container_name: ml_pgsql
+    environment:
+      POSTGRES_USER: laravel
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: attacks
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laravel -d attacks"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  ml-api:
+    build: ./ml_api
+    container_name: ml_api
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./ml_api:/app
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  laravel:
+    build: ./ml_dashboard
+    container_name: ml_laravel
+    depends_on:
+      pgsql:
+        condition: service_healthy
+      ml-api:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - DB_CONNECTION=pgsql
+      - DB_HOST=pgsql
+      - DB_PORT=5432
+      - DB_DATABASE=attacks
+      - DB_USERNAME=laravel
+      - DB_PASSWORD=secret
+      - ML_API_URL=http://ml-api:5000/predict
+    volumes:
+      - ./ml_dashboard:/var/www/html
+
+volumes:
+  pgdata:

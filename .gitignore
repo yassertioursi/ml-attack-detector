@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+ml_dashboard/public/build/
+ml_dashboard/public/hot
+
+# Laravel
+ml_dashboard/storage/*.key
+ml_dashboard/storage/logs/*
+!ml_dashboard/storage/logs/.gitkeep
+ml_dashboard/bootstrap/cache/*
+!ml_dashboard/bootstrap/cache/.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.env
+.venv
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+.phpunit.result.cache
+.coverage
+htmlcov/
+
+# Docker
+.docker/
