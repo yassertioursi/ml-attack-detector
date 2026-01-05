@@ -64,7 +64,7 @@ ThreatLens is a machine learning-based security monitoring system that detects a
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/threat-lens.git
+   git clone https://github.com/yassertioursi/ml-attack-detector.git
    cd threat-lens
    ```
 
